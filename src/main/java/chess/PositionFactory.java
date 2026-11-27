@@ -29,6 +29,10 @@ public final class PositionFactory {
         return createMultipleOnSameRow(row, intsToChars(Arrays.stream(columns)).toList());
     }
 
+    public List<Position> createMultipleOnSameColumn(Character col, Integer... rows) {
+        return Arrays.stream(rows).map(row -> create(col, row)).toList();
+    }
+
     public List<List<Position>> create2dGrid(Position start, Position end) {
         return create2dGrid(start.col(), start.row(), end.col(), end.row());
     }
@@ -37,6 +41,10 @@ public final class PositionFactory {
         final List<Integer> columns = createExclusiveIntRange(start.col(), end.col());
         final List<Integer> rows = createExclusiveIntRange(start.row(), end.row());
 
+        return createRange(start, columns, rows);
+    }
+
+    private List<Position> createRange(Position start, List<Integer> columns, List<Integer> rows) {
         if (columns.size() == rows.size()) {
             return createDiagonalRange(columns, rows);
         } else if (columns.isEmpty()) {
