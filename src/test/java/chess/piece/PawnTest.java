@@ -27,6 +27,7 @@ public final class PawnTest extends PieceTest {
                 position.offset(0, +1),
                 position.offset(0, +2)
         );
+        showBoard(board);
         testMoves(board, position, expectedMoves);
     }
 
@@ -46,6 +47,7 @@ public final class PawnTest extends PieceTest {
                 position.offset(+1, +1),
                 position.offset(-1, +1)
         );
+        showBoard(board);
         testMoves(board, position, expectedMoves);
     }
 
@@ -57,6 +59,7 @@ public final class PawnTest extends PieceTest {
         final Board board = boardFactory.createSizedBoardWithPieces(3, Map.of(startingPosition, piece));
 
         assertEquals(Optional.empty(), piece.move(startingPosition, currentPosition, board));
+        showBoard(board);
         testMoves(board, currentPosition, List.of(currentPosition.offset(0, +1)));
     }
 
@@ -78,6 +81,7 @@ public final class PawnTest extends PieceTest {
                 currentPosition.offset(+1, +1),
                 currentPosition.offset(-1, +1)
         );
+        showBoard(board);
         testMoves(board, currentPosition, expectedMoves);
     }
 
@@ -99,6 +103,7 @@ public final class PawnTest extends PieceTest {
         );
         final Board board = boardFactory.createSizedBoardWithPieces(3, pieces);
 
+        showBoard(board);
         testMoves(board, position, List.of());
     }
 }

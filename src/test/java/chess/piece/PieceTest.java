@@ -34,4 +34,8 @@ public abstract class PieceTest {
             assertTrue(actualMoves.contains(element));
         }
     }
+
+    protected static void showBoard(Board board) {
+        System.out.println(board + "\n");
+    }
 }
