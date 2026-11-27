@@ -7,6 +7,7 @@ import chess.piece.Piece;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public final class Board {
     private final List<List<Square>> squares;
@@ -63,7 +64,17 @@ public final class Board {
     }
 
     public Boolean piecesBetween(Position start, Position end) {
-        return positionFactory.createExclusiveRange(start, end).stream().anyMatch(pos -> getSquare(pos).hasPiece());
+        return positionFactory.createExclusiveRange(start, end).stream()
+                .anyMatch(pos -> getSquare(pos).hasPiece());
+    }
+
+    public Stream<Position> getHorizontalVerticalPositions(Position center) {
+        List<Position> horizontalPositions = positionFactory
+                .createExclusiveRange(center.offset(-getWidth(), 0), center.offset(getWidth(), 0));
+        List<Position> verticalPositions = positionFactory
+                .createExclusiveRange(center.offset(0, -getHeight()), center.offset(0, getHeight()));
+
+        return Stream.concat(horizontalPositions.stream(), verticalPositions.stream()).filter(this::inBounds);
     }
 
     private static Boolean allRowsAreSameSize(List<List<Square>> squares) {
