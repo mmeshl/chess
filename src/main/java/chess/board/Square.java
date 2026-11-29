@@ -39,7 +39,11 @@ public final class Square {
     }
 
     public Boolean hasPiece(Color color) {
-        return Objects.equals(getPiece().map(Piece::getColor).orElse(null), color);
+        if (color == null) {
+            return hasPiece();
+        } else {
+            return Objects.equals(getPiece().map(Piece::getColor).orElse(null), color);
+        }
     }
 
     public Piece removePiece() {
