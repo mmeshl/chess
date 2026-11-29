@@ -7,7 +7,7 @@ import chess.piece.PieceName;
 
 import java.util.stream.Stream;
 
-public final class KnightStrategy extends PieceStrategy implements IPieceStrategy {
+public final class KnightStrategy extends PieceStrategy {
     public KnightStrategy() {
         super(PieceName.KNIGHT);
     }

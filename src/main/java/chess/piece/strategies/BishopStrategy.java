@@ -7,7 +7,7 @@ import chess.piece.PieceName;
 
 import java.util.stream.Stream;
 
-public final class BishopStrategy extends PieceStrategy implements IPieceStrategy {
+public final class BishopStrategy extends PieceStrategy {
     public BishopStrategy() {
         super(PieceName.BISHOP);
     }

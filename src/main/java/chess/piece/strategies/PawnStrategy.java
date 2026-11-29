@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-public final class PawnStrategy extends PieceStrategy implements IPieceStrategy {
+public final class PawnStrategy extends PieceStrategy {
     private Boolean firstMove = true;
 
     public PawnStrategy() {
