@@ -15,6 +15,10 @@ public final class PositionFactory {
         return create(intToChar(col), row);
     }
 
+    public Position getBase() {
+        return create('A', 0);
+    }
+
     public List<Position> createHorizontalRange(Integer row, Character startCol, Character endCol) {
         return IntStream.rangeClosed(startCol, endCol)
                 .mapToObj(col -> create(col, row))
