@@ -1,6 +1,11 @@
 package chess.piece.strategies;
 
+import chess.Color;
+import chess.Position;
+import chess.board.Board;
 import chess.piece.PieceName;
+
+import java.util.stream.Stream;
 
 public final class KnightStrategy extends PieceStrategy implements IPieceStrategy {
     public KnightStrategy() {
@@ -10,5 +15,21 @@ public final class KnightStrategy extends PieceStrategy implements IPieceStrateg
     @Override
     public String toString() {
         return "\uDB82\uDC58";
+    }
+
+    @Override
+    public Stream<Position> getValidMoves(Position position, Color color, Board board) {
+        return getAllMoves(position)
+                .filter(board::inBounds)
+                .filter(move -> !board.hasPiece(move, color));
+    }
+
+    private Stream<Position> getAllMoves(Position position) {
+        return Stream.of(
+                position.offset(-1, +2), position.offset(+1, +2),
+                position.offset(-1, -2), position.offset(+1, -2),
+                position.offset(+2, -1), position.offset(+2, +1),
+                position.offset(-2, -1), position.offset(-2, +1)
+        );
     }
 }
