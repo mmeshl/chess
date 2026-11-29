@@ -77,6 +77,15 @@ public final class Board {
         return Stream.concat(horizontalPositions.stream(), verticalPositions.stream()).filter(this::inBounds);
     }
 
+    public Stream<Position> getCrossPositions(Position center) {
+        List<Position> positions1 = positionFactory
+                .createExclusiveRange(center.offset(-getWidth(), -getHeight()), center.offset(getWidth(), getHeight()));
+        List<Position> positions2 = positionFactory
+                .createExclusiveRange(center.offset(-getWidth(), getHeight()), center.offset(getWidth(), -getHeight()));
+
+        return Stream.concat(positions1.stream(), positions2.stream()).filter(this::inBounds);
+    }
+
     private static Boolean allRowsAreSameSize(List<List<Square>> squares) {
         int rowSize = squares.getFirst().size();
         for (List<Square> row : squares) {
