@@ -45,4 +45,8 @@ public final class Piece {
         strategy.doMove();
         return board.movePiece(currentPosition, nextPosition);
     }
+
+    public void promote(IPieceStrategy strategy) {
+        this.strategy = strategy;
+    }
 }
