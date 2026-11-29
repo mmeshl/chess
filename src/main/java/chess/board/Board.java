@@ -5,6 +5,7 @@ import chess.Position;
 import chess.PositionFactory;
 import chess.piece.Piece;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -84,6 +85,23 @@ public final class Board {
                 .createExclusiveRange(center.offset(-getWidth(), getHeight()), center.offset(getWidth(), -getHeight()));
 
         return Stream.concat(positions1.stream(), positions2.stream()).filter(this::inBounds);
+    }
+
+    public List<Position> getPiecePositions(Color color) {
+        final List<Position> piecePositions = new ArrayList<>();
+        Position position = positionFactory.getBase();
+
+        while (inRowBounds(position)) {
+            while (inColumnBounds(position)) {
+                if (hasPiece(position, color)) {
+                    piecePositions.add(position);
+                }
+                position = position.offset(1, 0);
+            }
+            position = position.offset(-getWidth(), 1);
+        }
+
+        return piecePositions;
     }
 
     private static Boolean allRowsAreSameSize(List<List<Square>> squares) {
