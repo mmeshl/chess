@@ -1,8 +1,8 @@
 package chess.piece;
 
 import chess.Color;
-import chess.piece.strategies.IPieceStrategy;
-import chess.piece.strategies.PieceStrategyFactory;
+import chess.piece.strategy.IPieceStrategy;
+import chess.piece.strategy.PieceStrategyFactory;
 
 public final class PieceFactory {
     private final PieceStrategyFactory pieceStrategyFactory;

@@ -5,7 +5,7 @@ import chess.Position;
 import chess.PositionFactory;
 import chess.piece.Piece;
 import chess.piece.PieceFactory;
-import chess.piece.strategies.PieceStrategyFactory;
+import chess.piece.strategy.PieceStrategyFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

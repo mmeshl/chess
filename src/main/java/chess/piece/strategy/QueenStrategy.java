@@ -1,4 +1,4 @@
-package chess.piece.strategies;
+package chess.piece.strategy;
 
 import chess.Color;
 import chess.Position;
@@ -7,20 +7,20 @@ import chess.piece.PieceName;
 
 import java.util.stream.Stream;
 
-public final class RookStrategy extends PieceStrategy {
-    public RookStrategy() {
-        super(PieceName.ROOK);
+public final class QueenStrategy extends PieceStrategy {
+    public QueenStrategy() {
+        super(PieceName.QUEEN);
     }
 
     @Override
     public String toString() {
-        return "\uDB82\uDC5B";
+        return "\uDB82\uDC5A";
     }
 
     @Override
     public Stream<Position> getValidMoves(Position position, Color color, Board board) {
-        return board.getHorizontalVerticalPositions(position)
-                .filter(move -> !move.equals(position))
+        return Stream.concat(board.getHorizontalVerticalPositions(position), board.getCrossPositions(position))
+                .filter(move -> !position.equals(move))
                 .filter(move -> !board.piecesBetween(position, move))
                 .filter(move -> !board.hasPiece(move, color));
     }

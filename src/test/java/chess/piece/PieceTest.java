@@ -6,7 +6,7 @@ import chess.PositionFactory;
 import chess.board.Board;
 import chess.board.BoardFactory;
 import chess.board.SquareFactory;
-import chess.piece.strategies.PieceStrategyFactory;
+import chess.piece.strategy.PieceStrategyFactory;
 
 import java.util.List;
 

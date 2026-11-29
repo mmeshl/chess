@@ -1,4 +1,4 @@
-package chess.piece.strategies;
+package chess.piece.strategy;
 
 import chess.Color;
 import chess.Position;

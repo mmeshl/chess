@@ -3,7 +3,7 @@ package chess.piece;
 import chess.Color;
 import chess.Position;
 import chess.board.Board;
-import chess.piece.strategies.IPieceStrategy;
+import chess.piece.strategy.IPieceStrategy;
 
 import java.util.List;
 import java.util.Optional;

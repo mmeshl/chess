@@ -66,10 +66,10 @@ public final class RookTest extends PieceTest {
         final Board board = boardFactory.createSizedBoardWithPieces(5, pieces);
 
         final List<Position> expectedMoves = Stream.concat(
-                positionFactory.createMultipleOnSameRow(3, 'B', 'D').stream(),
-                positionFactory.createMultipleOnSameColumn('C', 1, 2).stream()
-        )
-                        .toList();
+                        positionFactory.createMultipleOnSameRow(3, 'B', 'D').stream(),
+                        positionFactory.createMultipleOnSameColumn('C', 1, 2).stream()
+                )
+                .toList();
 
         showBoard(board);
         testMoves(board, position, expectedMoves);

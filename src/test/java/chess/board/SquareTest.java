@@ -2,7 +2,7 @@ package chess.board;
 
 import chess.Color;
 import chess.piece.PieceFactory;
-import chess.piece.strategies.PieceStrategyFactory;
+import chess.piece.strategy.PieceStrategyFactory;
 import org.junit.jupiter.api.Test;
 
 import java.util.NoSuchElementException;

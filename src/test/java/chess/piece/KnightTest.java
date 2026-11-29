@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-final public class KnightTest extends PieceTest {
+public final class KnightTest extends PieceTest {
     @Test
     public void testEquals() {
         testPiecesEqual(PieceName.KNIGHT);
