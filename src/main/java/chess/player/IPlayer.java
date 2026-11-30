@@ -1,0 +1,12 @@
+package chess.player;
+
+import chess.Position;
+import chess.board.Board;
+import chess.playCommand.IPlayCommand;
+
+import java.util.Optional;
+
+public interface IPlayer {
+    Optional<Position> getPiecePosition(Board board);
+    IPlayCommand getPlayCommand(Position position, Board board);
+}
