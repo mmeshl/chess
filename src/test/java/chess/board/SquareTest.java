@@ -3,6 +3,7 @@ package chess.board;
 import chess.Color;
 import chess.piece.PieceFactory;
 import chess.piece.strategy.PieceStrategyFactory;
+import chess.playCommand.PlayCommandFactory;
 import org.junit.jupiter.api.Test;
 
 import java.util.NoSuchElementException;
@@ -12,7 +13,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public final class SquareTest {
     private static final SquareFactory squareFactory = new SquareFactory();
-    private static final PieceStrategyFactory pieceStrategyFactory = new PieceStrategyFactory();
+    private static final PlayCommandFactory playCommandFactory = new PlayCommandFactory();
+    private static final PieceStrategyFactory pieceStrategyFactory = new PieceStrategyFactory(playCommandFactory);
     private static final PieceFactory pieceFactory = new PieceFactory(pieceStrategyFactory);
 
     @Test

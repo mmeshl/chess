@@ -4,6 +4,7 @@ import chess.Color;
 import chess.Position;
 import chess.board.Board;
 import chess.piece.PieceName;
+import chess.playCommand.PlayCommandFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,8 +13,8 @@ import java.util.stream.Stream;
 public final class PawnStrategy extends PieceStrategy {
     private Boolean firstMove = true;
 
-    public PawnStrategy() {
-        super(PieceName.PAWN);
+    public PawnStrategy(PlayCommandFactory playCommandFactory) {
+        super(PieceName.PAWN, playCommandFactory);
     }
 
     @Override

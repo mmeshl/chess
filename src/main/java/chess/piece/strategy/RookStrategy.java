@@ -4,12 +4,13 @@ import chess.Color;
 import chess.Position;
 import chess.board.Board;
 import chess.piece.PieceName;
+import chess.playCommand.PlayCommandFactory;
 
 import java.util.stream.Stream;
 
 public final class RookStrategy extends PieceStrategy {
-    public RookStrategy() {
-        super(PieceName.ROOK);
+    public RookStrategy(PlayCommandFactory playCommandFactory) {
+        super(PieceName.ROOK, playCommandFactory);
     }
 
     @Override

@@ -4,12 +4,13 @@ import chess.Color;
 import chess.Position;
 import chess.board.Board;
 import chess.piece.PieceName;
+import chess.playCommand.PlayCommandFactory;
 
 import java.util.stream.Stream;
 
 public final class KnightStrategy extends PieceStrategy {
-    public KnightStrategy() {
-        super(PieceName.KNIGHT);
+    public KnightStrategy(PlayCommandFactory playCommandFactory) {
+        super(PieceName.KNIGHT, playCommandFactory);
     }
 
     @Override

@@ -7,6 +7,7 @@ import chess.board.Board;
 import chess.board.BoardFactory;
 import chess.board.SquareFactory;
 import chess.piece.strategy.PieceStrategyFactory;
+import chess.playCommand.PlayCommandFactory;
 
 import java.util.List;
 
@@ -14,7 +15,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public abstract class PieceTest {
     protected static final SquareFactory squareFactory = new SquareFactory();
-    protected static final PieceStrategyFactory pieceStrategyFactory = new PieceStrategyFactory();
+    private static final PlayCommandFactory playCommandFactory = new PlayCommandFactory();
+    protected static final PieceStrategyFactory pieceStrategyFactory = new PieceStrategyFactory(playCommandFactory);
     protected static final PieceFactory pieceFactory = new PieceFactory(pieceStrategyFactory);
     protected static final PositionFactory positionFactory = new PositionFactory();
     protected static final BoardFactory boardFactory = new BoardFactory(squareFactory, pieceFactory, positionFactory);
