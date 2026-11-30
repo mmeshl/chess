@@ -1,8 +1,8 @@
 package chess.board;
 
 import chess.Color;
-import chess.Position;
-import chess.PositionFactory;
+import chess.position.Position;
+import chess.position.PositionFactory;
 import chess.piece.Piece;
 
 import java.util.ArrayList;

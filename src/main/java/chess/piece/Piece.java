@@ -1,7 +1,7 @@
 package chess.piece;
 
 import chess.Color;
-import chess.Position;
+import chess.position.Position;
 import chess.board.Board;
 import chess.piece.strategy.IPieceStrategy;
 import chess.playCommand.IPlayCommand;

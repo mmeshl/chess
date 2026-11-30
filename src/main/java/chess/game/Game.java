@@ -1,11 +1,13 @@
-package chess;
+package chess.game;
 
+import chess.Color;
 import chess.board.Board;
 import chess.event.Event;
 import chess.event.EventBus;
 import chess.piece.Piece;
 import chess.playCommand.IPlayCommand;
 import chess.player.IPlayer;
+import chess.position.Position;
 
 import java.util.EnumMap;
 import java.util.Map;

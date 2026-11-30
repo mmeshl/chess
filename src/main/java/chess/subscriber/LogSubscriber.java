@@ -1,6 +1,6 @@
 package chess.subscriber;
 
-import chess.Position;
+import chess.position.Position;
 import chess.event.Event.*;
 
 public final class LogSubscriber extends Subscriber {

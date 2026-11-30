@@ -1,7 +1,7 @@
 package chess.event;
 
 import chess.Color;
-import chess.Position;
+import chess.position.Position;
 import chess.board.Board;
 import chess.piece.Piece;
 

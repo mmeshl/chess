@@ -1,4 +1,4 @@
-package chess;
+package chess.position;
 
 public record Position(Integer col, Integer row) {
     public Position offset(Integer columnOffset, Integer rowOffset) {

@@ -1,8 +1,8 @@
 package chess.piece;
 
 import chess.Color;
-import chess.Position;
-import chess.PositionFactory;
+import chess.position.Position;
+import chess.position.PositionFactory;
 import chess.board.Board;
 import chess.board.BoardFactory;
 import chess.board.SquareFactory;

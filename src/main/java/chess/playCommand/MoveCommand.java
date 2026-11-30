@@ -1,6 +1,6 @@
 package chess.playCommand;
 
-import chess.Position;
+import chess.position.Position;
 import chess.board.Board;
 import chess.event.Event;
 import chess.event.EventBus;

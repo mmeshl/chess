@@ -1,5 +1,7 @@
 package chess;
 
+import chess.position.Position;
+import chess.position.PositionFactory;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
