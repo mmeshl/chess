@@ -104,6 +104,10 @@ public final class Board {
         return piecePositions;
     }
 
+    public List<Position> getPiecePositions() {
+        return getPiecePositions(null);
+    }
+
     private static Boolean allRowsAreSameSize(List<List<Square>> squares) {
         int rowSize = squares.getFirst().size();
         for (List<Square> row : squares) {
