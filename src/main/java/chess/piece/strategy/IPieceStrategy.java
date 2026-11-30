@@ -12,4 +12,5 @@ public interface IPieceStrategy {
     Stream<IPlayCommand> getValidPlays(Position position, Color color, Board board);
     Boolean hasValidPlays(Position position, Color color, Board board);
     void doMove();
+    Boolean isKing();
 }

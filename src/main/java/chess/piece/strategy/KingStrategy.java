@@ -18,10 +18,16 @@ public final class KingStrategy extends PieceStrategy {
         return "\uDB82\uDC57";
     }
 
+    @Override
     public Stream<Position> getValidMoves(Position position, Color color, Board board) {
         return getAllMoves(position)
                 .filter(board::inBounds)
                 .filter(move -> !board.hasPiece(move, color));
+    }
+
+    @Override
+    public Boolean isKing() {
+        return true;
     }
 
     private Stream<Position> getAllMoves(Position position) {

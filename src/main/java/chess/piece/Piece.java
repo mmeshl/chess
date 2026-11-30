@@ -58,4 +58,8 @@ public final class Piece {
     public void promote(IPieceStrategy strategy) {
         this.strategy = strategy;
     }
+
+    public Boolean isKing() {
+        return strategy.isKing();
+    }
 }

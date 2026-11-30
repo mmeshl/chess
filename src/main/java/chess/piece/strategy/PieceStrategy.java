@@ -42,4 +42,9 @@ public abstract class PieceStrategy implements IPieceStrategy {
     public void doMove() {
         // Do nothing by default
     }
+
+    @Override
+    public Boolean isKing() {
+        return false;
+    }
 }
