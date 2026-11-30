@@ -1,8 +1,8 @@
 package chess;
 
 public enum Color {
-    BLACK,
-    WHITE;
+    WHITE,
+    BLACK;
 
     public Color getOpposite() {
         return switch (this) {

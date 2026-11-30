@@ -16,7 +16,7 @@ public final class PositionFactory {
     }
 
     public Position getBase() {
-        return create('A', 0);
+        return create('A', 1);
     }
 
     public List<Position> createHorizontalRange(Integer row, Character startCol, Character endCol) {

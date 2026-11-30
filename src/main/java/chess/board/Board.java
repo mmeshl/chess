@@ -33,11 +33,11 @@ public final class Board {
     }
 
     public Boolean hasPiece(Position position) {
-        return getSquare(position).hasPiece();
+        return inBounds(position) && getSquare(position).hasPiece();
     }
 
     public Boolean hasPiece(Position position, Color color) {
-        return getSquare(position).hasPiece(color);
+        return inBounds(position) && getSquare(position).hasPiece(color);
     }
 
     public Boolean inBounds(Position position) {
