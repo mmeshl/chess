@@ -3,7 +3,7 @@ package chess.piece.strategy;
 import chess.Color;
 import chess.Position;
 import chess.board.Board;
-import chess.piece.PieceName;
+import chess.piece.PieceType;
 import chess.playCommand.PlayCommandFactory;
 
 import java.util.ArrayList;
@@ -14,7 +14,7 @@ public final class PawnStrategy extends PieceStrategy {
     private Boolean firstMove = true;
 
     public PawnStrategy(PlayCommandFactory playCommandFactory) {
-        super(PieceName.PAWN, playCommandFactory);
+        super(PieceType.PAWN, playCommandFactory);
     }
 
     @Override

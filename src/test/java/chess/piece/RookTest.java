@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 public final class RookTest extends PieceTest {
     @Test
     public void testEquals() {
-        testPiecesEqual(PieceName.ROOK);
+        testPiecesEqual(PieceType.ROOK);
     }
 
     @Test

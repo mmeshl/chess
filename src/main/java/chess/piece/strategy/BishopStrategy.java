@@ -3,14 +3,14 @@ package chess.piece.strategy;
 import chess.Color;
 import chess.Position;
 import chess.board.Board;
-import chess.piece.PieceName;
+import chess.piece.PieceType;
 import chess.playCommand.PlayCommandFactory;
 
 import java.util.stream.Stream;
 
 public final class BishopStrategy extends PieceStrategy {
     public BishopStrategy(PlayCommandFactory playCommandFactory) {
-        super(PieceName.BISHOP, playCommandFactory);
+        super(PieceType.BISHOP, playCommandFactory);
     }
 
     @Override

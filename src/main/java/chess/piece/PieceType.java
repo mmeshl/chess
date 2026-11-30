@@ -1,6 +1,6 @@
 package chess.piece;
 
-public enum PieceName {
+public enum PieceType {
     PAWN,
     ROOK,
     KNIGHT,

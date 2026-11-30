@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public final class PawnTest extends PieceTest {
     @Test
     public void testEquals() {
-        testPiecesEqual(PieceName.PAWN);
+        testPiecesEqual(PieceType.PAWN);
     }
 
     @Test

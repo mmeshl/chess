@@ -21,9 +21,9 @@ public abstract class PieceTest {
     protected static final PositionFactory positionFactory = new PositionFactory();
     protected static final BoardFactory boardFactory = new BoardFactory(squareFactory, pieceFactory, positionFactory);
 
-    protected static void testPiecesEqual(PieceName pieceName) {
-        assertEquals(pieceFactory.createPiece(pieceName, Color.WHITE), pieceFactory.createPiece(pieceName, Color.WHITE));
-        assertNotEquals(pieceFactory.createPiece(pieceName, Color.WHITE), pieceFactory.createPiece(pieceName, Color.BLACK));
+    protected static void testPiecesEqual(PieceType pieceType) {
+        assertEquals(pieceFactory.createPiece(pieceType, Color.WHITE), pieceFactory.createPiece(pieceType, Color.WHITE));
+        assertNotEquals(pieceFactory.createPiece(pieceType, Color.WHITE), pieceFactory.createPiece(pieceType, Color.BLACK));
     }
 
     protected static void testMoves(Board board, Position position, List<Position> expectedMoves) {

@@ -3,18 +3,18 @@ package chess.piece.strategy;
 import chess.Color;
 import chess.Position;
 import chess.board.Board;
-import chess.piece.PieceName;
+import chess.piece.PieceType;
 import chess.playCommand.IPlayCommand;
 import chess.playCommand.PlayCommandFactory;
 
 import java.util.stream.Stream;
 
 public abstract class PieceStrategy implements IPieceStrategy {
-    private final PieceName pieceName;
+    private final PieceType pieceType;
     protected final PlayCommandFactory playCommandFactory;
 
-    protected PieceStrategy(PieceName pieceName, PlayCommandFactory playCommandFactory) {
-        this.pieceName = pieceName;
+    protected PieceStrategy(PieceType pieceType, PlayCommandFactory playCommandFactory) {
+        this.pieceType = pieceType;
         this.playCommandFactory = playCommandFactory;
     }
 
@@ -24,7 +24,7 @@ public abstract class PieceStrategy implements IPieceStrategy {
             return false;
         }
 
-        return this.pieceName.equals(other.pieceName);
+        return this.pieceType.equals(other.pieceType);
     }
 
     @Override

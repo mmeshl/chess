@@ -11,8 +11,8 @@ public final class PieceFactory {
         this.pieceStrategyFactory = pieceStrategyFactory;
     }
 
-    public Piece createPiece(PieceName pieceName, Color color) {
-        return switch (pieceName) {
+    public Piece createPiece(PieceType pieceType, Color color) {
+        return switch (pieceType) {
             case PAWN -> createPawn(color);
             case ROOK -> createRook(color);
             case KNIGHT -> createKnight(color);

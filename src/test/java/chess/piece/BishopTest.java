@@ -12,7 +12,7 @@ import java.util.Map;
 public final class BishopTest extends PieceTest {
     @Test
     public void testEquals() {
-        testPiecesEqual(PieceName.BISHOP);
+        testPiecesEqual(PieceType.BISHOP);
     }
 
     @Test

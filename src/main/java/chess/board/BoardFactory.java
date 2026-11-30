@@ -5,7 +5,7 @@ import chess.Position;
 import chess.PositionFactory;
 import chess.piece.Piece;
 import chess.piece.PieceFactory;
-import chess.piece.PieceName;
+import chess.piece.PieceType;
 
 import java.util.List;
 import java.util.Map;
@@ -96,45 +96,45 @@ public final class BoardFactory {
     }
 
     private void placeStandardPawns(Board board) {
-        placePiecesOnBothSides(board, PieceName.PAWN, standardWhitePawnPositions);
+        placePiecesOnBothSides(board, PieceType.PAWN, standardWhitePawnPositions);
     }
 
     private void placeStandardRooks(Board board) {
-        placePiecesOnBothSides(board, PieceName.ROOK, standardWhiteRookPositions);
+        placePiecesOnBothSides(board, PieceType.ROOK, standardWhiteRookPositions);
     }
 
     private void placeStandardKnights(Board board) {
-        placePiecesOnBothSides(board, PieceName.KNIGHT, standardWhiteKnightPositions);
+        placePiecesOnBothSides(board, PieceType.KNIGHT, standardWhiteKnightPositions);
     }
 
     private void placeStandardBishops(Board board) {
-        placePiecesOnBothSides(board, PieceName.BISHOP, standardWhiteBishopPositions);
+        placePiecesOnBothSides(board, PieceType.BISHOP, standardWhiteBishopPositions);
     }
 
     private void placeStandardQueens(Board board) {
         final Position blackPosition = getStandardBlackPositionFromWhite(standardWhiteQueenPosition, +1);
-        placePieceOnBothSides(board, PieceName.QUEEN, standardWhiteQueenPosition, blackPosition);
+        placePieceOnBothSides(board, PieceType.QUEEN, standardWhiteQueenPosition, blackPosition);
     }
 
     private void placeStandardKings(Board board) {
         final Position blackPosition = getStandardBlackPositionFromWhite(standardWhiteKingPosition, -1);
-        placePieceOnBothSides(board, PieceName.KING, standardWhiteKingPosition, blackPosition);
+        placePieceOnBothSides(board, PieceType.KING, standardWhiteKingPosition, blackPosition);
     }
 
-    private void placePiecesOnBothSides(Board board, PieceName pieceName, List<Position> whitePositions) {
+    private void placePiecesOnBothSides(Board board, PieceType pieceType, List<Position> whitePositions) {
         for (Position position : whitePositions) {
-            placePieceOnBothSides(board, pieceName, position);
+            placePieceOnBothSides(board, pieceType, position);
         }
     }
 
-    private void placePieceOnBothSides(Board board, PieceName pieceName, Position whitePosition, Position blackPosition) {
-        board.placePiece(whitePosition, pieceFactory.createPiece(pieceName, Color.WHITE));
-        board.placePiece(blackPosition, pieceFactory.createPiece(pieceName, Color.BLACK));
+    private void placePieceOnBothSides(Board board, PieceType pieceType, Position whitePosition, Position blackPosition) {
+        board.placePiece(whitePosition, pieceFactory.createPiece(pieceType, Color.WHITE));
+        board.placePiece(blackPosition, pieceFactory.createPiece(pieceType, Color.BLACK));
     }
 
-    private void placePieceOnBothSides(Board board, PieceName pieceName, Position whitePosition) {
+    private void placePieceOnBothSides(Board board, PieceType pieceType, Position whitePosition) {
         final Position blackPosition = getStandardBlackPositionFromWhite(whitePosition);
-        placePieceOnBothSides(board, pieceName, whitePosition, blackPosition);
+        placePieceOnBothSides(board, pieceType, whitePosition, blackPosition);
     }
 
     private Position getStandardBlackPositionFromWhite(Position whitePosition, Integer columnOffset) {
