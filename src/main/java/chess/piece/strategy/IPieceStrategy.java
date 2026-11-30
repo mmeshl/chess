@@ -13,4 +13,5 @@ public interface IPieceStrategy {
     Boolean hasValidPlays(Position position, Color color, Board board);
     void doMove();
     Boolean isKing();
+    String getName();
 }

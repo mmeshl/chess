@@ -47,4 +47,9 @@ public abstract class PieceStrategy implements IPieceStrategy {
     public Boolean isKing() {
         return false;
     }
+
+    @Override
+    public String getName() {
+        return pieceType.name();
+    }
 }

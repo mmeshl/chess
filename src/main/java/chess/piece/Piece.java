@@ -36,6 +36,14 @@ public final class Piece {
         return color;
     }
 
+    public String getFullName() {
+        return String.format("%s %s", color.name(), strategy.getName());
+    }
+
+    public String getName() {
+        return strategy.getName();
+    }
+
     public List<Position> getValidMoves(Position position, Board board) {
         return strategy.getValidMoves(position, color, board).toList();
     }
