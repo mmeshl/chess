@@ -21,4 +21,9 @@ public abstract class PlayCommand implements IPlayCommand {
     public Optional<Piece> getTakenPiece() {
         return Optional.empty();
     }
+
+    @Override
+    public void postEvents() {
+
+    }
 }

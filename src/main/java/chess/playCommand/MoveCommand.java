@@ -2,6 +2,8 @@ package chess.playCommand;
 
 import chess.Position;
 import chess.board.Board;
+import chess.event.Event;
+import chess.event.EventBus;
 import chess.piece.Piece;
 
 import java.util.Optional;
@@ -27,5 +29,15 @@ public class MoveCommand extends PlayCommand {
     @Override
     public Optional<Piece> getTakenPiece() {
         return Optional.ofNullable(takenPiece);
+    }
+
+    @Override
+    public void postEvents() {
+        final Piece movedPiece = board.getPiece(endingPosition).orElseThrow();
+        EventBus.getInstance().post(new Event.PieceMoved(movedPiece, startingPosition, endingPosition));
+
+        if (getTakenPiece().isPresent()) {
+            EventBus.getInstance().post(new Event.PieceTaken(movedPiece.getColor(), takenPiece.getColor(), takenPiece));
+        }
     }
 }
