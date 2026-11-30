@@ -1,0 +1,27 @@
+package chess.subscriber;
+
+import chess.event.Event;
+import chess.event.Event.*;
+
+public abstract class Subscriber implements ISubscriber {
+    @Override
+    public void notify(Event event) {
+        switch (event) {
+            case BoardChanged boardChanged -> onBoardChanged(boardChanged);
+            case PieceMoved pieceMoved -> onPieceMoved(pieceMoved);
+            case PieceTaken pieceTaken -> onPieceTaken(pieceTaken);
+        }
+    }
+
+    protected void onBoardChanged(BoardChanged boardChanged) {
+
+    }
+
+    protected void onPieceMoved(PieceMoved pieceMoved) {
+
+    }
+
+    protected void onPieceTaken(PieceTaken pieceTaken) {
+
+    }
+}
