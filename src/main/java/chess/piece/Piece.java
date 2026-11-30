@@ -4,6 +4,7 @@ import chess.Color;
 import chess.Position;
 import chess.board.Board;
 import chess.piece.strategy.IPieceStrategy;
+import chess.playCommand.IPlayCommand;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +38,14 @@ public final class Piece {
 
     public List<Position> getValidMoves(Position position, Board board) {
         return strategy.getValidMoves(position, color, board).toList();
+    }
+
+    public List<IPlayCommand> getValidPlays(Position position, Board board) {
+        return strategy.getValidPlays(position, color, board).toList();
+    }
+
+    public Boolean hasValidPlays(Position position, Board board) {
+        return strategy.hasValidPlays(position, color, board);
     }
 
     public Optional<Piece> move(Position currentPosition, Position nextPosition, Board board) {

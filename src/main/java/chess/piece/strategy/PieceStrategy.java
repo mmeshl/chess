@@ -32,4 +32,14 @@ public abstract class PieceStrategy implements IPieceStrategy {
         return getValidMoves(position, color, board)
                 .map(move -> playCommandFactory.createMoveCommand(board, position, move));
     }
+
+    @Override
+    public Boolean hasValidPlays(Position position, Color color, Board board) {
+        return getValidPlays(position, color, board).findAny().isPresent();
+    }
+
+    @Override
+    public void doMove() {
+        // Do nothing by default
+    }
 }

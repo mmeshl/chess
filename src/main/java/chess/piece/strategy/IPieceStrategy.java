@@ -10,6 +10,6 @@ import java.util.stream.Stream;
 public interface IPieceStrategy {
     Stream<Position> getValidMoves(Position position, Color color, Board board);
     Stream<IPlayCommand> getValidPlays(Position position, Color color, Board board);
-
-    default void doMove() {}
+    Boolean hasValidPlays(Position position, Color color, Board board);
+    void doMove();
 }
