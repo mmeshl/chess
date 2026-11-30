@@ -29,11 +29,14 @@ public final class Game {
                 EventBus.getInstance().post(new Event.BoardChanged(board));
                 final Boolean playedTurn = playTurn(color);
                 playedPreviousTurn.put(color, playedTurn);
-                if (!playedTurn) {
+                if (!playedTurn || !multipleKingsPresent()) {
                     break;
                 }
             }
         } while (playedPreviousTurn.values().stream().allMatch(Boolean::booleanValue) && multipleKingsPresent());
+
+        EventBus.getInstance().post(new Event.LastKingStanding(getWinnerColor()));
+        EventBus.getInstance().post(new Event.GameEnded());
     }
 
     private static Boolean allPlayersPresent(Map<Color, IPlayer> players) {
@@ -69,5 +72,18 @@ public final class Game {
                 .count();
 
         return nKings > 1;
+    }
+
+    private Color getWinnerColor() {
+        if (multipleKingsPresent()) {
+            return null;
+        } else {
+            return board.getPiecePositions().stream()
+                    .map(pos -> board.getPiece(pos).orElseThrow())
+                    .filter(Piece::isKing)
+                    .map(Piece::getColor)
+                    .findAny()
+                    .orElseThrow();
+        }
     }
 }

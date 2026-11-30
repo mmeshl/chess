@@ -27,6 +27,20 @@ public final class LogSubscriber extends Subscriber {
         System.out.printf("%s took %s's %s%n", playerColor, opponentColor, pieceName);
     }
 
+    @Override
+    public void onLastKingStanding(LastKingStanding lastKingStanding) {
+        if (lastKingStanding.winnerColor() == null) {
+            System.out.println("Tie! No winners");
+        } else {
+            System.out.printf("%s won!%n", lastKingStanding.winnerColor());
+        }
+    }
+
+    @Override
+    public void onGameEnded(GameEnded gameEnded) {
+        System.out.println("Game ended!");
+    }
+
     private static String positionString(Position position) {
         return String.format("%c%d", position.col() + 'A', position.row() + 1);
     }
