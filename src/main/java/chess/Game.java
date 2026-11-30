@@ -1,6 +1,8 @@
 package chess;
 
 import chess.board.Board;
+import chess.event.Event;
+import chess.event.EventBus;
 import chess.piece.Piece;
 import chess.playCommand.IPlayCommand;
 import chess.player.IPlayer;
@@ -24,7 +26,7 @@ public final class Game {
 
         do {
             for (Color color : players.keySet()) {
-                System.out.println(board + "\n");
+                EventBus.getInstance().post(new Event.BoardChanged(board));
                 final Boolean playedTurn = playTurn(color);
                 playedPreviousTurn.put(color, playedTurn);
                 if (!playedTurn) {
@@ -56,6 +58,7 @@ public final class Game {
             playCommand = player.getPlayCommand(position.get(), board);
         } while (!playCommand.execute());
 
+        playCommand.postEvents();
         return true;
     }
 
