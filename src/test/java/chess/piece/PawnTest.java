@@ -1,6 +1,8 @@
 package chess.piece;
 
 import chess.Color;
+import chess.playCommand.IPlayCommand;
+import chess.playCommand.MoveAndPromoteCommand;
 import chess.position.Position;
 import chess.board.Board;
 import org.junit.jupiter.api.Test;
@@ -83,6 +85,20 @@ public final class PawnTest extends PieceTest {
         );
         showBoard(board);
         testMoves(board, currentPosition, expectedMoves);
+    }
+
+    @Test
+    public void testPromotion() {
+        final Position position = positionFactory.create('A', 1);
+        final Piece piece = pieceFactory.createPawn(Color.WHITE);
+        final Map<Position, Piece> pieces = Map.of(position, piece);
+        final Board board = boardFactory.createSizedBoardWithPieces(1, 2, pieces);
+
+        showBoard(board);
+        final List<IPlayCommand> validPlays = piece.getValidPlays(position, board);
+        assertTrue(piece.getValidPlays(position, board).stream()
+                .allMatch(playCommand -> playCommand instanceof MoveAndPromoteCommand)
+        );
     }
 
     @Test

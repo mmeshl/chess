@@ -10,7 +10,6 @@ import chess.playCommand.PlayCommandFactory;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Stream;
 
 public final class PawnStrategy extends PieceStrategy {
@@ -83,7 +82,7 @@ public final class PawnStrategy extends PieceStrategy {
 
     private Integer lastRank(Color color, Board board) {
         return switch (color) {
-            case WHITE -> board.getHeight();
+            case WHITE -> board.getHeight() - 1;
             case BLACK -> 0;
         };
     }
