@@ -1,13 +1,16 @@
 package chess.player;
 
 import chess.Color;
+import chess.piece.strategy.PieceStrategyFactory;
 import chess.playCommand.PlayCommandFactory;
 
 public final class PlayerFactory {
     private final PlayCommandFactory playCommandFactory;
+    private final PieceStrategyFactory pieceStrategyFactory;
 
-    public PlayerFactory(PlayCommandFactory playCommandFactory) {
+    public PlayerFactory(PlayCommandFactory playCommandFactory, PieceStrategyFactory pieceStrategyFactory) {
         this.playCommandFactory = playCommandFactory;
+        this.pieceStrategyFactory = pieceStrategyFactory;
     }
 
     public IPlayer createRandom(Color color) {
@@ -19,6 +22,6 @@ public final class PlayerFactory {
     }
 
     public IPlayer createGraphicalHuman(Color color) {
-        return new GraphicalHumanPlayer(color, playCommandFactory);
+        return new GraphicalHumanPlayer(color, playCommandFactory, pieceStrategyFactory);
     }
 }

@@ -14,6 +14,7 @@ public abstract class Subscriber implements ISubscriber {
             case LastKingStanding lastKingStanding -> onLastKingStanding(lastKingStanding);
             case GameEnded gameEnded -> onGameEnded(gameEnded);
             case PositionSelected positionSelected -> onPositionSelected(positionSelected);
+            case PromotionRequested promotionRequested -> onPromotionRequested(promotionRequested);
         }
     }
 
@@ -42,6 +43,10 @@ public abstract class Subscriber implements ISubscriber {
     }
 
     protected void onPositionSelected(PositionSelected positionSelected) {
+
+    }
+
+    protected void onPromotionRequested(PromotionRequested promotionRequested) {
 
     }
 }

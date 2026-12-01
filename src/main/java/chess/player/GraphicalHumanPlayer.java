@@ -4,6 +4,9 @@ import chess.Color;
 import chess.board.Board;
 import chess.event.Event;
 import chess.piece.Piece;
+import chess.piece.PieceType;
+import chess.piece.strategy.IPieceStrategy;
+import chess.piece.strategy.PieceStrategyFactory;
 import chess.playCommand.IPlayCommand;
 import chess.playCommand.PlayCommandFactory;
 import chess.position.Position;
@@ -19,11 +22,14 @@ public class GraphicalHumanPlayer extends Player implements ISubscriber {
     final Lock lock = new ReentrantLock();
     final Condition piecePositionSelected = lock.newCondition();
     final Condition movePositionSelected = lock.newCondition();
+    final PieceStrategyFactory pieceStrategyFactory;
     Position piecePosition;
     Position movePosition;
+    IPieceStrategy requestedStrategy;
 
-    protected GraphicalHumanPlayer(Color color, PlayCommandFactory playCommandFactory) {
+    protected GraphicalHumanPlayer(Color color, PlayCommandFactory playCommandFactory, PieceStrategyFactory pieceStrategyFactory) {
         super(color, playCommandFactory);
+        this.pieceStrategyFactory = pieceStrategyFactory;
     }
 
     @Override
@@ -50,10 +56,14 @@ public class GraphicalHumanPlayer extends Player implements ISubscriber {
             }
 
             final Position selected = movePosition;
+            final IPieceStrategy strategy = requestedStrategy;
             piecePosition = null;
             movePosition = null;
+            requestedStrategy = null;
 
-            if (piece.getValidMoves(position, board).contains(selected)) {
+            if (piece.getValidPromotions(position, selected, board).contains(strategy)) {
+                return playCommandFactory.createMoveAndPromoteCommand(board, position, selected, strategy);
+            } else if (piece.getValidMoves(position, board).contains(selected)) {
                 return playCommandFactory.createMoveCommand(board, position, selected);
             } else {
                 return playCommandFactory.createCancelCommand();
@@ -69,17 +79,20 @@ public class GraphicalHumanPlayer extends Player implements ISubscriber {
     @Override
     public void notify(Event event) {
         if (event instanceof Event.PositionSelected(Position position)) {
-            updatePositions(position);
+            updatePositions(position, null);
+        } else if (event instanceof Event.PromotionRequested(Position position, PieceType pieceType)) {
+            updatePositions(position, pieceStrategyFactory.createPieceStrategy(pieceType));
         }
     }
 
-    private void updatePositions(Position position) {
+    private void updatePositions(Position position, IPieceStrategy strategy) {
         doWithLock(() -> {
             if (piecePosition == null && movePosition == null) {
                 piecePosition = position;
                 piecePositionSelected.signalAll();
             } else if (movePosition == null) {
                 movePosition = position;
+                requestedStrategy = strategy;
                 movePositionSelected.signalAll();
             }
         });

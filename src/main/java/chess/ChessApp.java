@@ -5,6 +5,7 @@ import chess.event.EventBus;
 import chess.game.Game;
 import chess.game.GameBuilder;
 import chess.graphical.ChessFrame;
+import chess.piece.strategy.PieceStrategyFactory;
 import chess.playCommand.PlayCommandFactory;
 import chess.player.PlayerFactory;
 import chess.position.PositionFactory;
@@ -20,11 +21,12 @@ public final class ChessApp {
     private static final BoardFactory boardFactory = new BoardFactory();
     private static final PositionFactory positionFactory = new PositionFactory();
     private static final PlayCommandFactory playCommandFactory = new PlayCommandFactory();
-    private static final PlayerFactory playerFactory = new PlayerFactory(playCommandFactory);
+    private static final PieceStrategyFactory pieceStrategyFactory = new PieceStrategyFactory(playCommandFactory);
+    private static final PlayerFactory playerFactory = new PlayerFactory(playCommandFactory, pieceStrategyFactory);
 
     static void main(String[] args) throws InterruptedException, InvocationTargetException {
         final ISubscriber logger = new LogSubscriber();
-        EventBus.getInstance().subscribe(logger, PIECE_MOVED, PIECE_TAKEN, LAST_KING_STANDING, GAME_ENDED);
+        EventBus.getInstance().subscribe(logger, PIECE_MOVED, PIECE_TAKEN, PIECE_PROMOTED, LAST_KING_STANDING, GAME_ENDED);
 
         final Game game = new GameBuilder(boardFactory.createStandardBoard())
                 .addPlayer(playerFactory.createGraphicalHuman(Color.WHITE))

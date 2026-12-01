@@ -16,4 +16,8 @@ public final class PlayCommandFactory {
     public IPlayCommand createMoveAndPromoteCommand(MoveCommand moveCommand, IPieceStrategy strategy) {
         return new MoveAndPromoteCommand(moveCommand, strategy);
     }
+
+    public IPlayCommand createMoveAndPromoteCommand(Board board, Position start, Position end, IPieceStrategy strategy) {
+        return new MoveAndPromoteCommand(board, start, end, strategy);
+    }
 }

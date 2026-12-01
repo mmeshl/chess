@@ -1,6 +1,7 @@
 package chess.piece.strategy;
 
 import chess.Color;
+import chess.playCommand.MoveAndPromoteCommand;
 import chess.position.Position;
 import chess.board.Board;
 import chess.piece.PieceType;
@@ -25,6 +26,14 @@ public abstract class PieceStrategy implements IPieceStrategy {
         }
 
         return this.pieceType.equals(other.pieceType);
+    }
+
+    @Override
+    public Stream<IPieceStrategy> getValidPromotions(Position start, Position end, Color color, Board board) {
+        return getValidPlays(start, color, board)
+                .filter(playCommand -> playCommand instanceof MoveAndPromoteCommand)
+                .map(playCommand -> (MoveAndPromoteCommand) playCommand)
+                .map(MoveAndPromoteCommand::getStrategy);
     }
 
     @Override

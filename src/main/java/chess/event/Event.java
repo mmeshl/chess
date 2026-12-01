@@ -1,6 +1,7 @@
 package chess.event;
 
 import chess.Color;
+import chess.piece.PieceType;
 import chess.position.Position;
 import chess.board.Board;
 import chess.piece.Piece;
@@ -13,6 +14,7 @@ public sealed interface Event {
     record LastKingStanding(Color winnerColor) implements Event {}
     record GameEnded() implements Event {}
     record PositionSelected(Position position) implements Event {}
+    record PromotionRequested(Position position, PieceType strategyType) implements Event {}
 
     default EventType getType() {
         return switch (this) {
@@ -23,6 +25,7 @@ public sealed interface Event {
             case LastKingStanding _ -> EventType.LAST_KING_STANDING;
             case GameEnded _ -> EventType.GAME_ENDED;
             case PositionSelected _ -> EventType.POSITION_SELECTED;
+            case PromotionRequested _ -> EventType.PROMOTION_REQUESTED;
         };
     }
 }

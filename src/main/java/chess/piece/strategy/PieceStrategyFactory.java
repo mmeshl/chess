@@ -1,5 +1,6 @@
 package chess.piece.strategy;
 
+import chess.piece.PieceType;
 import chess.playCommand.PlayCommandFactory;
 
 import java.util.List;
@@ -37,5 +38,16 @@ public final class PieceStrategyFactory {
 
     public List<IPieceStrategy> createPromotable() {
         return List.of(createRookStrategy(), createKnightStrategy(), createBishopStrategy(), createQueenStrategy());
+    }
+
+    public IPieceStrategy createPieceStrategy(PieceType pieceType) {
+        return switch (pieceType) {
+            case PAWN -> createPawnStrategy();
+            case ROOK -> createRookStrategy();
+            case KNIGHT -> createKnightStrategy();
+            case BISHOP -> createBishopStrategy();
+            case QUEEN -> createQueenStrategy();
+            case KING -> createKingStrategy();
+        };
     }
 }

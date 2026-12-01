@@ -7,16 +7,15 @@ import chess.event.EventBus;
 import chess.event.EventType;
 import chess.game.Game;
 import chess.piece.Piece;
+import chess.piece.PieceType;
 import chess.player.GraphicalHumanPlayer;
 import chess.player.IPlayer;
 import chess.position.Position;
 import chess.position.PositionFactory;
-import chess.subscriber.ISubscriber;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
 import java.awt.font.GlyphVector;
 
 public final class BoardPanel extends JPanel {
@@ -38,6 +37,7 @@ public final class BoardPanel extends JPanel {
         for (IPlayer player : game.getHumanPlayers()) {
             if (player instanceof GraphicalHumanPlayer graphicalHumanPlayer) {
                 addMouseListenerForPlayer(graphicalHumanPlayer);
+                addKeyListenerForPlayer(graphicalHumanPlayer);
             }
         }
 
@@ -62,16 +62,45 @@ public final class BoardPanel extends JPanel {
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent mouseEvent) {
-                final int squareSize = squareSize();
-                final Position position = positionFactory.createRaw(
-                        mouseEvent.getX() / squareSize, board.getHeight() - (mouseEvent.getY() / squareSize) - 1
-                );
+                final Position position = positionFromCoordinate(mouseEvent.getX(), mouseEvent.getY());
 
                 if (board.inBounds(position)) {
                     EventBus.getInstance().post(new Event.PositionSelected(position));
                 }
             }
         });
+    }
+
+    private void addKeyListenerForPlayer(GraphicalHumanPlayer graphicalHumanPlayer) {
+        EventBus.getInstance().subscribe(EventType.PROMOTION_REQUESTED, graphicalHumanPlayer);
+
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "promote rook");
+        this.getInputMap().put(KeyStroke.getKeyStroke("K"), "promote knight");
+        this.getInputMap().put(KeyStroke.getKeyStroke("B"), "promote bishop");
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "promote queen");
+
+        this.getActionMap().put("promote rook", getPromoteAction(PieceType.ROOK));
+        this.getActionMap().put("promote knight", getPromoteAction(PieceType.KNIGHT));
+        this.getActionMap().put("promote bishop", getPromoteAction(PieceType.BISHOP));
+        this.getActionMap().put("promote queen", getPromoteAction(PieceType.QUEEN));
+    }
+
+    private AbstractAction getPromoteAction(PieceType pieceType) {
+        return new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent actionEvent) {
+                final Point cursorCoordinate = getMousePosition();
+                final Position position = positionFromCoordinate(cursorCoordinate.x, cursorCoordinate.y);
+                if (board.inBounds(position)) {
+                    EventBus.getInstance().post(new Event.PromotionRequested(position, pieceType));
+                }
+            }
+        };
+    }
+
+    private Position positionFromCoordinate(int x, int y) {
+        final int squareSize = squareSize();
+        return positionFactory.createRaw(x / squareSize, board.getHeight() - (y / squareSize) - 1);
     }
 
     private Integer squareSize() {

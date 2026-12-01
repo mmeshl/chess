@@ -52,6 +52,10 @@ public final class Piece {
         return strategy.getValidMoves(position, color, board).toList();
     }
 
+    public List<IPieceStrategy> getValidPromotions(Position start, Position end, Board board) {
+        return strategy.getValidPromotions(start, end, color, board).toList();
+    }
+
     public List<IPlayCommand> getValidPlays(Position position, Board board) {
         return strategy.getValidPlays(position, color, board).toList();
     }

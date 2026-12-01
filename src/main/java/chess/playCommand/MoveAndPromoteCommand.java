@@ -38,4 +38,8 @@ public final class MoveAndPromoteCommand extends MoveCommand {
         super.postEvents();
         EventBus.getInstance().post(new Event.PiecePromoted(board.getPiece(endingPosition).orElseThrow()));
     }
+
+    public IPieceStrategy getStrategy() {
+        return strategy;
+    }
 }
