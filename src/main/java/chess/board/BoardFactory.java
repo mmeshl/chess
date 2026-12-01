@@ -1,6 +1,8 @@
 package chess.board;
 
 import chess.Color;
+import chess.piece.strategy.PieceStrategyFactory;
+import chess.playCommand.PlayCommandFactory;
 import chess.position.Position;
 import chess.position.PositionFactory;
 import chess.piece.Piece;
@@ -46,6 +48,15 @@ public final class BoardFactory {
         );
         this.standardWhiteQueenPosition = positionFactory.create(STANDARD_START_COL + 3, STANDARD_START_ROW);
         this.standardWhiteKingPosition = positionFactory.create(STANDARD_END_COL - 3, STANDARD_START_ROW);
+    }
+
+    public BoardFactory() {
+        SquareFactory squareFactory = new SquareFactory();
+        PlayCommandFactory playCommandFactory = new PlayCommandFactory();
+        PieceStrategyFactory pieceStrategyFactory = new PieceStrategyFactory(playCommandFactory);
+        PieceFactory pieceFactory = new PieceFactory(pieceStrategyFactory);
+        PositionFactory positionFactory = new PositionFactory();
+        this(squareFactory, pieceFactory, positionFactory);
     }
 
     public Board createStandardBoard() {
