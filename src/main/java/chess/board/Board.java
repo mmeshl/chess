@@ -8,6 +8,7 @@ import chess.piece.Piece;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 public final class Board {
@@ -89,23 +90,34 @@ public final class Board {
 
     public List<Position> getPiecePositions(Color color) {
         final List<Position> piecePositions = new ArrayList<>();
-        Position position = positionFactory.getBase();
 
-        while (inRowBounds(position)) {
-            while (inColumnBounds(position)) {
-                if (hasPiece(position, color)) {
-                    piecePositions.add(position);
-                }
-                position = position.offset(1, 0);
+        forEachPosition(position -> {
+            if (hasPiece(position, color)) {
+                piecePositions.add(position);
             }
-            position = position.offset(-getWidth(), 1);
-        }
+        });
 
         return piecePositions;
     }
 
     public List<Position> getPiecePositions() {
         return getPiecePositions(null);
+    }
+
+    public Square getSquare(Position position) {
+        assert inBounds(position);
+        return getRow(position).get(position.col());
+    }
+
+    public void forEachPosition(Consumer<Position> action) {
+        Position position = positionFactory.getBase();
+        while (inRowBounds(position)) {
+            while (inColumnBounds(position)) {
+                action.accept(position);
+                position = position.offset(1, 0);
+            }
+            position = position.offset(-getWidth(), 1);
+        }
     }
 
     private static Boolean allRowsAreSameSize(List<List<Square>> squares) {
@@ -118,21 +130,16 @@ public final class Board {
         return true;
     }
 
-    private Square getSquare(Position position) {
-        assert inBounds(position);
-        return getRow(position).get(position.col());
-    }
-
-    private List<Square> getRow(Position position) {
-        return squares.get(position.row());
-    }
-
     private Boolean inRowBounds(Position position) {
         return position.row() >= 0 && position.row() < getHeight();
     }
 
     private Boolean inColumnBounds(Position position) {
         return position.col() >= 0 && position.col() < getWidth();
+    }
+
+    private List<Square> getRow(Position position) {
+        return squares.get(position.row());
     }
 
     private Piece removePiece(Position position) {
