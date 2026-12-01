@@ -5,12 +5,12 @@ import chess.event.Event.*;
 
 public final class LogSubscriber extends Subscriber {
     @Override
-    public void onBoardChanged(BoardChanged boardChanged) {
+    protected void onBoardChanged(BoardChanged boardChanged) {
         System.out.println(boardChanged.board() + "\n");
     }
 
     @Override
-    public void onPieceMoved(PieceMoved pieceMoved) {
+    protected void onPieceMoved(PieceMoved pieceMoved) {
         final String pieceName = pieceMoved.piece().getFullName();
         final String start = positionString(pieceMoved.start());
         final String end = positionString(pieceMoved.end());
@@ -19,7 +19,7 @@ public final class LogSubscriber extends Subscriber {
     }
 
     @Override
-    public void onPieceTaken(PieceTaken pieceTaken) {
+    protected void onPieceTaken(PieceTaken pieceTaken) {
         final String playerColor = pieceTaken.playerColor().name();
         final String opponentColor = pieceTaken.opponentColor().name();
         final String pieceName = pieceTaken.takenPiece().getName();
@@ -28,7 +28,7 @@ public final class LogSubscriber extends Subscriber {
     }
 
     @Override
-    public void onLastKingStanding(LastKingStanding lastKingStanding) {
+    protected void onLastKingStanding(LastKingStanding lastKingStanding) {
         if (lastKingStanding.winnerColor() == null) {
             System.out.println("Tie! No winners");
         } else {
@@ -37,7 +37,7 @@ public final class LogSubscriber extends Subscriber {
     }
 
     @Override
-    public void onGameEnded(GameEnded gameEnded) {
+    protected void onGameEnded(GameEnded gameEnded) {
         System.out.println("Game ended!");
     }
 
