@@ -10,6 +10,7 @@ public abstract class Subscriber implements ISubscriber {
             case BoardChanged boardChanged -> onBoardChanged(boardChanged);
             case PieceMoved pieceMoved -> onPieceMoved(pieceMoved);
             case PieceTaken pieceTaken -> onPieceTaken(pieceTaken);
+            case PiecePromoted piecePromoted -> onPiecePromoted(piecePromoted);
             case LastKingStanding lastKingStanding -> onLastKingStanding(lastKingStanding);
             case GameEnded gameEnded -> onGameEnded(gameEnded);
             case PositionSelected positionSelected -> onPositionSelected(positionSelected);
@@ -25,6 +26,10 @@ public abstract class Subscriber implements ISubscriber {
     }
 
     protected void onPieceTaken(PieceTaken pieceTaken) {
+
+    }
+
+    protected void onPiecePromoted(PiecePromoted piecePromoted) {
 
     }
 

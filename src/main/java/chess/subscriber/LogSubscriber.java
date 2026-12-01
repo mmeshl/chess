@@ -28,6 +28,14 @@ public final class LogSubscriber extends Subscriber {
     }
 
     @Override
+    protected void onPiecePromoted(PiecePromoted piecePromoted) {
+        final String pieceColor = piecePromoted.piece().getColor().name();
+        final String pieceName = piecePromoted.piece().getName();
+
+        System.out.printf("%s promoted their piece to %s%n",  pieceColor, pieceName);
+    }
+
+    @Override
     protected void onLastKingStanding(LastKingStanding lastKingStanding) {
         if (lastKingStanding.winnerColor() == null) {
             System.out.println("Tie! No winners");

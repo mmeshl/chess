@@ -13,7 +13,7 @@ public final class PlayCommandFactory {
         return new MoveCommand(board, startingPosition, endingPosition);
     }
 
-    public IPlayCommand createMoveAndPromoteCommand(Board board, Position startingPosition, Position endingPosition, IPieceStrategy strategy) {
-        return new MoveAndPromoteCommand(board, startingPosition, endingPosition, strategy);
+    public IPlayCommand createMoveAndPromoteCommand(MoveCommand moveCommand, IPieceStrategy strategy) {
+        return new MoveAndPromoteCommand(moveCommand, strategy);
     }
 }

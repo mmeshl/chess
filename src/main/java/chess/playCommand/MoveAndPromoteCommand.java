@@ -1,5 +1,7 @@
 package chess.playCommand;
 
+import chess.event.Event;
+import chess.event.EventBus;
 import chess.position.Position;
 import chess.board.Board;
 import chess.piece.Piece;
@@ -15,14 +17,25 @@ public final class MoveAndPromoteCommand extends MoveCommand {
         this.strategy = strategy;
     }
 
+    public MoveAndPromoteCommand(MoveCommand moveCommand, IPieceStrategy strategy) {
+        this(moveCommand.board, moveCommand.startingPosition, moveCommand.endingPosition, strategy);
+    }
+
     @Override
     public Boolean execute() {
-        final Optional<Piece> piece = board.getPiece(startingPosition);
+        super.execute();
+        final Optional<Piece> piece = board.getPiece(endingPosition);
         if (piece.isEmpty()) {
             return false;
         }
 
         piece.get().promote(strategy);
         return true;
+    }
+
+    @Override
+    public void postEvents() {
+        super.postEvents();
+        EventBus.getInstance().post(new Event.PiecePromoted(board.getPiece(endingPosition).orElseThrow()));
     }
 }

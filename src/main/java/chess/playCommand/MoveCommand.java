@@ -40,4 +40,8 @@ public class MoveCommand extends PlayCommand {
             EventBus.getInstance().post(new Event.PieceTaken(movedPiece.getColor(), takenPiece.getColor(), takenPiece));
         }
     }
+
+    public Position getEndingPosition() {
+        return endingPosition;
+    }
 }

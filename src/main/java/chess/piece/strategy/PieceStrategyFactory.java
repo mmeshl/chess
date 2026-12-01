@@ -2,6 +2,8 @@ package chess.piece.strategy;
 
 import chess.playCommand.PlayCommandFactory;
 
+import java.util.List;
+
 public final class PieceStrategyFactory {
     private final PlayCommandFactory playCommandFactory;
 
@@ -10,7 +12,7 @@ public final class PieceStrategyFactory {
     }
 
     public IPieceStrategy createPawnStrategy() {
-        return new PawnStrategy(playCommandFactory);
+        return new PawnStrategy(playCommandFactory, this);
     }
 
     public IPieceStrategy createRookStrategy() {
@@ -31,5 +33,9 @@ public final class PieceStrategyFactory {
 
     public IPieceStrategy createKingStrategy() {
         return new KingStrategy(playCommandFactory);
+    }
+
+    public List<IPieceStrategy> createPromotable() {
+        return List.of(createRookStrategy(), createKnightStrategy(), createBishopStrategy(), createQueenStrategy());
     }
 }
