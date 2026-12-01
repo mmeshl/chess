@@ -39,6 +39,11 @@ public abstract class Player implements IPlayer {
         }
     }
 
+    @Override
+    public Boolean isHuman() {
+        return false;
+    }
+
     protected abstract Position getPiecePosition(Board board, List<Position> possiblePiecePositions);
     protected abstract IPlayCommand getPlayCommand(Position position, Board board, Piece piece);
 }

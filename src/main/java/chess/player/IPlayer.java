@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface IPlayer {
     Optional<Position> getPiecePosition(Board board);
     IPlayCommand getPlayCommand(Position position, Board board);
+    Boolean isHuman();
 }
