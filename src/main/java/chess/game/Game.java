@@ -74,8 +74,7 @@ public final class Game {
     }
 
     private Boolean multipleKingsPresent() {
-        final long nKings = board.getPiecePositions().stream()
-                .map(pos -> board.getPiece(pos).orElseThrow())
+        final long nKings = board.getPieces().stream()
                 .filter(Piece::isKing)
                 .count();
 
@@ -86,8 +85,7 @@ public final class Game {
         if (multipleKingsPresent()) {
             return null;
         } else {
-            return board.getPiecePositions().stream()
-                    .map(pos -> board.getPiece(pos).orElseThrow())
+            return board.getPieces().stream()
                     .filter(Piece::isKing)
                     .map(Piece::getColor)
                     .findAny()

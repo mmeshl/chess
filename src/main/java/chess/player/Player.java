@@ -46,9 +46,13 @@ public abstract class Player implements IPlayer {
 
     @Override
     public Boolean canPlay(Board board) {
-        return !board.getPiecePositions(color).isEmpty();
+        return !board.getPiecePositions(color).isEmpty() && kingPresent(board);
     }
 
     protected abstract Position getPiecePosition(Board board, List<Position> possiblePiecePositions);
     protected abstract IPlayCommand getPlayCommand(Position position, Board board, Piece piece);
+
+    private Boolean kingPresent(Board board) {
+        return board.getPieces(color).stream().anyMatch(Piece::isKing);
+    }
 }

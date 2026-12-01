@@ -104,8 +104,16 @@ public final class Board {
         return piecePositions;
     }
 
-    public List<Position> getPiecePositions() {
-        return getPiecePositions(null);
+    public List<Piece> getPieces() {
+        return getPiecePositions(null).stream()
+                .map(position -> getPiece(position).orElseThrow())
+                .toList();
+    }
+
+    public List<Piece> getPieces(Color color) {
+        return getPieces().stream()
+                .filter(piece -> piece.getColor().equals(color))
+                .toList();
     }
 
     public Square getSquare(Position position) {
