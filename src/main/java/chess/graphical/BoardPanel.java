@@ -2,13 +2,22 @@ package chess.graphical;
 
 import chess.board.Board;
 import chess.board.Square;
+import chess.event.Event;
+import chess.event.EventBus;
+import chess.event.EventType;
+import chess.game.Game;
 import chess.piece.Piece;
+import chess.player.GraphicalHumanPlayer;
+import chess.player.IPlayer;
 import chess.position.Position;
+import chess.position.PositionFactory;
+import chess.subscriber.ISubscriber;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.font.GlyphVector;
-import java.util.Optional;
 
 public final class BoardPanel extends JPanel {
     private static final java.awt.Color WHITE_BACKGROUND = new java.awt.Color(150, 150, 150);
@@ -19,11 +28,20 @@ public final class BoardPanel extends JPanel {
     private static final Integer HEIGHT_WIDTH = 640;
 
     private final Board board;
+    private final PositionFactory positionFactory;
 
-    public BoardPanel(Board board) {
-        this.board = board;
-
+    public BoardPanel(Game game, PositionFactory positionFactory) {
+        this.board = game.getBoard();
+        this.positionFactory = positionFactory;
         setPreferredSize(new Dimension(BOARD_WIDTH, HEIGHT_WIDTH));
+
+        for (IPlayer player : game.getHumanPlayers()) {
+            if (player instanceof GraphicalHumanPlayer graphicalHumanPlayer) {
+                addMouseListenerForPlayer(graphicalHumanPlayer);
+            }
+        }
+
+        EventBus.getInstance().subscribe(EventType.BOARD_CHANGED, _ -> repaint());
     }
 
     @Override
@@ -36,6 +54,24 @@ public final class BoardPanel extends JPanel {
         final int squareSize = squareSize();
         board.forEachPosition(position -> paintSquare(graphics2d, position, squareSize));
         graphics2d.dispose();
+    }
+
+    private void addMouseListenerForPlayer(GraphicalHumanPlayer graphicalHumanPlayer) {
+        EventBus.getInstance().subscribe(EventType.POSITION_SELECTED, graphicalHumanPlayer);
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent mouseEvent) {
+                final int squareSize = squareSize();
+                final Position position = positionFactory.createRaw(
+                        mouseEvent.getX() / squareSize, board.getHeight() - (mouseEvent.getY() / squareSize) - 1
+                );
+
+                if (board.inBounds(position)) {
+                    EventBus.getInstance().post(new Event.PositionSelected(position));
+                }
+            }
+        });
     }
 
     private Integer squareSize() {
@@ -58,7 +94,7 @@ public final class BoardPanel extends JPanel {
     }
 
     private void paintPiece(Graphics2D graphics2d, Piece piece, int squareSize, int x, int y) {
-        final Font font = new Font(Font.SANS_SERIF, Font.BOLD, (int) (squareSize * 0.8));
+        final Font font = new Font(Font.SANS_SERIF, Font.PLAIN, (int) (squareSize * 0.8));
         final GlyphVector glyph = font.createGlyphVector(graphics2d.getFontRenderContext(), piece.getGlyph());
         final Rectangle bounds = glyph.getPixelBounds(graphics2d.getFontRenderContext(), 0, 0);
         final float glyphX = x + (squareSize - bounds.width) / 2f - bounds.x;

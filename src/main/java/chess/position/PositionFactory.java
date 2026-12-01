@@ -15,6 +15,10 @@ public final class PositionFactory {
         return create(intToChar(col), row);
     }
 
+    public Position createRaw(Integer col, Integer row) {
+        return new Position(col, row);
+    }
+
     public Position getBase() {
         return create('A', 1);
     }
