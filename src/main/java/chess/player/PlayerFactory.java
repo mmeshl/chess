@@ -13,4 +13,8 @@ public final class PlayerFactory {
     public IPlayer createRandom(Color color) {
         return new RandomPlayer(color, playCommandFactory);
     }
+
+    public IPlayer createGraphicalHuman(Color color) {
+        return new GraphicalHumanPlayer(color, playCommandFactory);
+    }
 }
