@@ -36,6 +36,7 @@ public class GraphicalHumanPlayer extends Player implements ISubscriber {
             if (possiblePiecePositions.contains(piecePosition)) {
                 return piecePosition;
             } else {
+                piecePosition = null;
                 return null;
             }
         });

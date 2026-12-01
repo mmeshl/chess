@@ -21,12 +21,7 @@ public abstract class Player implements IPlayer {
 
     @Override
     public Optional<Position> getPiecePosition(Board board) {
-        final List<Position> possiblePiecePositions = board.getPiecePositions(color);
-        if (possiblePiecePositions.isEmpty()) {
-            return Optional.empty();
-        } else {
-            return Optional.of(getPiecePosition(board, possiblePiecePositions));
-        }
+        return Optional.ofNullable(getPiecePosition(board, board.getPiecePositions(color)));
     }
 
     @Override
@@ -47,6 +42,11 @@ public abstract class Player implements IPlayer {
     @Override
     public Color getColor() {
         return color;
+    }
+
+    @Override
+    public Boolean canPlay(Board board) {
+        return !board.getPiecePositions(color).isEmpty();
     }
 
     protected abstract Position getPiecePosition(Board board, List<Position> possiblePiecePositions);

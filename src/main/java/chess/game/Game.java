@@ -33,17 +33,12 @@ public final class Game {
     }
 
     public void play() {
-        final Map<Color, Boolean> playedPreviousTurn = new EnumMap<>(Color.class);
 
         do {
             for (Color color : players.keySet()) {
-                final Boolean playedTurn = playTurn(color);
-                playedPreviousTurn.put(color, playedTurn);
-                if (!playedTurn || !multipleKingsPresent()) {
-                    break;
-                }
+                playTurn(color);
             }
-        } while (playedPreviousTurn.values().stream().allMatch(Boolean::booleanValue) && multipleKingsPresent());
+        } while (multiplePlayersCanPlay() && multipleKingsPresent());
 
         EventBus.getInstance().post(new Event.LastKingStanding(getWinnerColor()));
         EventBus.getInstance().post(new Event.GameEnded());
@@ -58,21 +53,24 @@ public final class Game {
         return true;
     }
 
-    private Boolean playTurn(Color color) {
+    private void playTurn(Color color) {
         final IPlayer player = players.get(color);
         Optional<Position> position;
         IPlayCommand playCommand;
 
+        if (!player.canPlay(board)) {
+            return;
+        }
+
         do {
-            position = player.getPiecePosition(board);
-            if (position.isEmpty()) {
-                return false; // No positions are available so the player cannot play
-            }
+            do {
+                position = player.getPiecePosition(board);
+            } while (position.isEmpty());
+
             playCommand = player.getPlayCommand(position.get(), board);
         } while (!playCommand.execute());
 
         playCommand.postEvents();
-        return true;
     }
 
     private Boolean multipleKingsPresent() {
@@ -95,5 +93,13 @@ public final class Game {
                     .findAny()
                     .orElseThrow();
         }
+    }
+
+    private Boolean multiplePlayersCanPlay() {
+        final long nPlayers = players.values().stream()
+                .filter(player -> player.canPlay(board))
+                .count();
+
+        return nPlayers > 1;
     }
 }

@@ -12,4 +12,5 @@ public interface IPlayer {
     IPlayCommand getPlayCommand(Position position, Board board);
     Boolean isHuman();
     Color getColor();
+    Boolean canPlay(Board board);
 }
