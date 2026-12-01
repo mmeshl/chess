@@ -44,6 +44,11 @@ public abstract class Player implements IPlayer {
         return false;
     }
 
+    @Override
+    public Color getColor() {
+        return color;
+    }
+
     protected abstract Position getPiecePosition(Board board, List<Position> possiblePiecePositions);
     protected abstract IPlayCommand getPlayCommand(Position position, Board board, Piece piece);
 }

@@ -1,18 +1,15 @@
 package chess;
 
-import chess.board.Board;
 import chess.board.BoardFactory;
 import chess.game.Game;
+import chess.game.GameBuilder;
 import chess.graphical.ChessFrame;
 import chess.playCommand.PlayCommandFactory;
-import chess.player.IPlayer;
 import chess.player.PlayerFactory;
 import chess.position.PositionFactory;
 
 import javax.swing.*;
 import java.lang.reflect.InvocationTargetException;
-import java.util.EnumMap;
-import java.util.Map;
 
 public final class ChessApp {
     private static final BoardFactory boardFactory = new BoardFactory();
@@ -21,11 +18,10 @@ public final class ChessApp {
     private static final PlayerFactory playerFactory = new PlayerFactory(playCommandFactory);
 
     static void main(String[] args) throws InterruptedException, InvocationTargetException {
-        final Board board = boardFactory.createStandardBoard();
-        final Map<Color, IPlayer> players = new EnumMap<>(Color.class);
-        players.put(Color.WHITE, playerFactory.createGraphicalHuman(Color.WHITE));
-        players.put(Color.BLACK, playerFactory.createRandom(Color.BLACK));
-        final Game game = new Game(board, players);
+        final Game game = new GameBuilder(boardFactory.createStandardBoard())
+                .addPlayer(playerFactory.createGraphicalHuman(Color.WHITE))
+                .addPlayer(playerFactory.createRandom(Color.BLACK))
+                .build();
 
         startUI(game);
         startEngine(game);
