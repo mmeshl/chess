@@ -36,7 +36,7 @@ public final class EventBus {
         }
     }
 
-    private Set<ISubscriber> getEventSubscribers(EventType eventType) {
+    private synchronized Set<ISubscriber> getEventSubscribers(EventType eventType) {
         return subscribers.computeIfAbsent(eventType, _ -> new HashSet<>());
     }
 }

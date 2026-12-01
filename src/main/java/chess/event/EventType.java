@@ -5,5 +5,6 @@ public enum EventType {
     PIECE_MOVED,
     PIECE_TAKEN,
     LAST_KING_STANDING,
-    GAME_ENDED
+    GAME_ENDED,
+    POSITION_SELECTED
 }

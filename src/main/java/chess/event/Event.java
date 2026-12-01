@@ -11,6 +11,7 @@ public sealed interface Event {
     record PieceTaken(Color playerColor, Color opponentColor, Piece takenPiece) implements Event {}
     record LastKingStanding(Color winnerColor) implements Event {}
     record GameEnded() implements Event {}
+    record PositionSelected(Position position) implements Event {}
 
     default EventType getType() {
         return switch (this) {
@@ -19,6 +20,7 @@ public sealed interface Event {
             case PieceTaken _ -> EventType.PIECE_TAKEN;
             case LastKingStanding _ -> EventType.LAST_KING_STANDING;
             case GameEnded _ -> EventType.GAME_ENDED;
+            case PositionSelected _ -> EventType.POSITION_SELECTED;
         };
     }
 }
