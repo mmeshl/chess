@@ -1,6 +1,8 @@
 package chess.board;
 
 import chess.Color;
+import chess.event.Event;
+import chess.event.EventBus;
 import chess.position.Position;
 import chess.position.PositionFactory;
 import chess.piece.Piece;
@@ -54,7 +56,9 @@ public final class Board {
     }
 
     public Optional<Piece> movePiece(Position currentPosition, Position nextPosition) {
-        return placePiece(nextPosition, removePiece(currentPosition));
+        final Optional<Piece> removedPiece = placePiece(nextPosition, removePiece(currentPosition));
+        EventBus.getInstance().post(new Event.BoardChanged(this));
+        return removedPiece;
     }
 
     public Integer getWidth() {
