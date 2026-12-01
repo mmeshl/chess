@@ -12,12 +12,20 @@ import java.util.Random;
 
 public final class RandomPlayer extends Player {
     private static final long MIN_THINKING_MILLIS = 500;
-    private static final long MAX_THINKING_MILLIS = 2500;
+    private static final long MAX_THINKING_MILLIS = 2000;
 
     private final Random random = new Random();
+    private final long minThinkingMillis;
+    private final long maxThinkingMillis;
+
+    public RandomPlayer(Color color, PlayCommandFactory playCommandFactory, long minThinkingMillis, long maxThinkingMillis) {
+        this.minThinkingMillis = minThinkingMillis;
+        this.maxThinkingMillis = maxThinkingMillis;
+        super(color, playCommandFactory);
+    }
 
     public RandomPlayer(Color color, PlayCommandFactory playCommandFactory) {
-        super(color, playCommandFactory);
+        this(color, playCommandFactory, MIN_THINKING_MILLIS, MAX_THINKING_MILLIS);
     }
 
     @Override
@@ -27,13 +35,20 @@ public final class RandomPlayer extends Player {
 
     @Override
     protected IPlayCommand getPlayCommand(Position position, Board board, Piece piece) {
+        think();
+        final List<IPlayCommand> playCommands = piece.getValidPlays(position, board);
+        return playCommands.get(random.nextInt(playCommands.size()));
+    }
+
+    private void think() {
+        if (maxThinkingMillis <= 0) {
+            return;
+        }
+
         try {
-            Thread.sleep(random.nextLong(MAX_THINKING_MILLIS) + MIN_THINKING_MILLIS);
+            Thread.sleep(random.nextLong(maxThinkingMillis) + minThinkingMillis);
         } catch (InterruptedException _) {
 
         }
-
-        final List<IPlayCommand> playCommands = piece.getValidPlays(position, board);
-        return playCommands.get(random.nextInt(playCommands.size()));
     }
 }
