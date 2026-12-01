@@ -36,6 +36,10 @@ public final class Piece {
         return color;
     }
 
+    public String getGlyph() {
+        return strategy.toString();
+    }
+
     public String getFullName() {
         return String.format("%s %s", color.name(), strategy.getName());
     }
