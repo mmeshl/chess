@@ -10,6 +10,7 @@ import chess.player.IPlayer;
 import chess.position.Position;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -23,12 +24,19 @@ public final class Game {
         this.players = players;
     }
 
+    public Board getBoard() {
+        return board;
+    }
+
+    public List<IPlayer> getHumanPlayers() {
+        return players.values().stream().filter(IPlayer::isHuman).toList();
+    }
+
     public void play() {
         final Map<Color, Boolean> playedPreviousTurn = new EnumMap<>(Color.class);
 
         do {
             for (Color color : players.keySet()) {
-                EventBus.getInstance().post(new Event.BoardChanged(board));
                 final Boolean playedTurn = playTurn(color);
                 playedPreviousTurn.put(color, playedTurn);
                 if (!playedTurn || !multipleKingsPresent()) {
