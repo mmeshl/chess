@@ -6,7 +6,7 @@ import chess.event.Event.*;
 public final class LogSubscriber extends Subscriber {
     @Override
     protected void onBoardChanged(BoardChanged boardChanged) {
-        System.out.println(boardChanged.board() + "\n");
+        System.out.println("\n" + boardChanged.board());
     }
 
     @Override

@@ -20,14 +20,16 @@ public final class EventBus {
         getEventSubscribers(eventType).add(subscriber);
     }
 
-    public synchronized void subscribeAll(ISubscriber subscriber) {
-        for (EventType eventType : EventType.values()) {
+    public synchronized void subscribe(ISubscriber subscriber, EventType... eventTypes) {
+        for (EventType eventType : eventTypes) {
             subscribe(eventType, subscriber);
         }
     }
 
-    public synchronized void resetAll() {
-        subscribers.clear();
+    public synchronized void subscribeAll(ISubscriber subscriber) {
+        for (EventType eventType : EventType.values()) {
+            subscribe(eventType, subscriber);
+        }
     }
 
     public synchronized void post(Event event) {
